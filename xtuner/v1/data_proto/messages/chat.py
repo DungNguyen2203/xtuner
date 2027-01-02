@@ -136,7 +136,7 @@ class ChatMsg(BaseModel):
         elif self.role == "tool":
             prompt = chat_template.decorate_tool_extractor(text)
         elif self.role == "assistant":
-            if self.tool_calls is not None:
+            if self.tool_calls:
                 function_text = function_formatter(self.tool_calls)
                 if text is not None and text != "" and not text.endswith("\n\n"):
                     function_text = "\n" + function_text
